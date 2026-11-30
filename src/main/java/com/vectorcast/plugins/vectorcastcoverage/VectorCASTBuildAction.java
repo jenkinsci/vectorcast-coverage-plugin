@@ -331,7 +331,7 @@ public final class VectorCASTBuildAction extends CoverageObject<VectorCASTBuildA
 
         parser.setInput(in,null);
         String versionRead = "undefined";
-        Boolean continueParsing = true;
+        boolean continueParsing = true;
         while(continueParsing) {
             if(parser.nextTag()!=XmlPullParser.START_TAG)
                 continue;
