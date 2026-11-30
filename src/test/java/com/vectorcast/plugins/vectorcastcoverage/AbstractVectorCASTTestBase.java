@@ -8,7 +8,8 @@ import org.junit.Assert;
  */
 abstract class AbstractVectorCASTTestBase  {
     protected final void assertRatio(Ratio r, float numerator, float denominator) {
-        Assert.assertEquals("Numerator doesn't match.",numerator, r.getNumerator());
-        Assert.assertEquals("Denominator doesn't match.",denominator, r.getDenominator());
+        final float delta = 0.000001f;
+        Assert.assertEquals("Numerator doesn't match.", numerator, r.getNumerator(), delta);
+        Assert.assertEquals("Denominator doesn't match.", denominator, r.getDenominator(), delta);
     }
 }
