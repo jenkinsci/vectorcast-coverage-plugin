@@ -1,5 +1,5 @@
 Processes code coverage metrics from for
-[VectorCAST](http://vector.com/vectorcast) Projects
+[VectorCAST](https://www.vector.com/en/product/vectorcast/) Projects
 
 
 # Summary
