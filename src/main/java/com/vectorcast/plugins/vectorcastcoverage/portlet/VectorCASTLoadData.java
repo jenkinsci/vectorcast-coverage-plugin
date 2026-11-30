@@ -320,7 +320,7 @@ public final class VectorCASTLoadData {
       Float BranchCoverage       = -1.0f;
       Float FunctionCoverage     = -1.0f;
       Float FunctionCallCoverage = -1.0f;
-      Float Complexity           = -1.0f;
+      float Complexity           = -1.0f;
 
       Run run = job.getLastSuccessfulBuild();
 
