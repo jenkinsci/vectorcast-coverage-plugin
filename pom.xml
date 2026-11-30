@@ -40,7 +40,7 @@
     <properties>
         <revision>0.24</revision>
         <changelist>-SNAPSHOT</changelist>
-        <jenkins.version>2.555.1</jenkins.version>
+        <jenkins.version>2.555.2</jenkins.version>
         <gitHubRepo>jenkinsci/${project.artifactId}-plugin</gitHubRepo>
     </properties>
     <scm>

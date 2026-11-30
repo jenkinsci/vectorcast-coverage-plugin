@@ -36,11 +36,14 @@ None
 
 ## Change Log
 
-### Version 0.23 (19 Jan 2026)
+### Version 0.24 (21 July 2026)
+- Made compatible with Jenkins 2.555.2
+
+### Version 0.23_2.492.3 (19 Jun 2026)
 - Removed support for combined-coverage XML files 
 - Upgraded for forward compatibility with jenkinsci/jenkins#8503
 - Updated constructor to handle null parameters better
-- Made compatible with Jenkins 2.538
+- Made compatible with Jenkins 2.492.3_LTS
 - Made compatible with Java21
 
 ### Version 0.22 (21 Aug 2023)
