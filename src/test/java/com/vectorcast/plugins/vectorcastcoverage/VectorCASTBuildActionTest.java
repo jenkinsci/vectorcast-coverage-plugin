@@ -9,7 +9,7 @@ public class VectorCASTBuildActionTest extends AbstractVectorCASTTestBase {
     public void testLoadReport1a() throws Exception {
         VectorCASTBuildAction r = VectorCASTBuildAction.load(null,null,
                 new VectorCASTHealthReportThresholds(30, 90, 25, 80, 20, 70, 15, 60, 20, 70, 80, 90),
-                getClass().getResourceAsStream("coverage.xml"));
+                VectorCASTBuildActionTest.class.getResourceAsStream("coverage.xml"));
         assertEquals(26, r.Branch.getPercentage());
         assertRatio(r.Statement, 23, 55);
         assertRatio(r.Branch, 13, 50);
@@ -23,7 +23,7 @@ public class VectorCASTBuildActionTest extends AbstractVectorCASTTestBase {
     public void testLoadReport1b() throws Exception {
         VectorCASTBuildAction r = VectorCASTBuildAction.load(null,null,
                 new VectorCASTHealthReportThresholds(30, 90, 25, 80, 20, 70, 15, 60, 20, 70, 80, 90),
-                getClass().getResourceAsStream("coverage.xml"));
+                VectorCASTBuildActionTest.class.getResourceAsStream("coverage.xml"));
         assertEquals(26, r.Branch.getPercentage());
         assertRatio(r.Statement, 23, 55);
         assertRatio(r.Branch, 13, 50);
@@ -37,7 +37,7 @@ public class VectorCASTBuildActionTest extends AbstractVectorCASTTestBase {
     public void testLoadReport2() throws Exception {
         VectorCASTBuildAction r = VectorCASTBuildAction.load(null,null,
                 new VectorCASTHealthReportThresholds(30, 90, 25, 80, 20, 70, 15, 60, 20, 70, 80, 90),
-                getClass().getResourceAsStream("coverageh.xml"));
+                VectorCASTBuildActionTest.class.getResourceAsStream("coverageh.xml"));
         assertEquals(50, r.Statement.getPercentage());
         assertEquals(25, r.Branch.getPercentage());
         assertRatio(r.Statement, 20, 40);
@@ -52,8 +52,8 @@ public class VectorCASTBuildActionTest extends AbstractVectorCASTTestBase {
     public void testLoadMultipleReports() throws Exception {
       VectorCASTBuildAction r = VectorCASTBuildAction.load(null,null,
               new VectorCASTHealthReportThresholds(30, 90, 25, 80, 20, 70, 15, 60, 20, 70, 80, 90),
-              getClass().getResourceAsStream("coverage.xml"), 
-              getClass().getResourceAsStream("coverageh.xml"));
+              VectorCASTBuildActionTest.class.getResourceAsStream("coverage.xml"), 
+              VectorCASTBuildActionTest.class.getResourceAsStream("coverageh.xml"));
       assertEquals(45, r.Statement.getPercentage());
       assertEquals(26, r.Branch.getPercentage());
       assertRatio(r.Statement, 43, 95);
