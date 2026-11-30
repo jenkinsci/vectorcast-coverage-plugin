@@ -47,7 +47,7 @@ public class CoverageObjectTest extends AbstractVectorCASTTestBase {
 						30, 90, 25, 80, 20, 70, 15, 60,
 						20, 70, 80, 90
 				),
-				getClass().getResourceAsStream("coverage.xml")
+				CoverageObjectTest.class.getResourceAsStream("coverage.xml")
 		);
 
 		// Create mocks for StaplerRequest and StaplerResponse
