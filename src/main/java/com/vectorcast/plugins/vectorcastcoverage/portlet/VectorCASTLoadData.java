@@ -269,7 +269,7 @@ public final class VectorCASTLoadData {
     VectorCASTBuildAction vectorCASTAction = run.getAction(VectorCASTBuildAction.class);
 
     Float BasisPathCoverage = -1.0f;
-    Float StatementCoverage = -1.0f;
+    float StatementCoverage = -1.0f;
     Float MCDCCoverage = -1.0f;
     Float BranchCoverage = -1.0f;
     Float FunctionCoverage = -1.0f;
