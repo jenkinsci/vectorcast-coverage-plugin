@@ -318,7 +318,7 @@ public final class VectorCASTLoadData {
       Float StatementCoverage    = -1.0f;
       Float MCDCCoverage         = -1.0f;
       Float BranchCoverage       = -1.0f;
-      Float FunctionCoverage     = -1.0f;
+      float FunctionCoverage     = -1.0f;
       Float FunctionCallCoverage = -1.0f;
       float Complexity           = -1.0f;
 
