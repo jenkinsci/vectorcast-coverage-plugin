@@ -109,11 +109,11 @@ public class VectorCASTCoverageResultSummary {
    * @param lStatementCoverage statement coverage
    * @param lComplexity complexity
    */
-  public VectorCASTCoverageResultSummary(Job job, float lBasisPathCoverage, float lMCDCCoverage, float lBranchCoverage,
-    float lStatementCoverage, float lFunctionCoverage, float lFunctionCallCoverage, float lComplexity) {
+  public VectorCASTCoverageResultSummary(Job job, Float lBasisPathCoverage, Float lMCDCCoverage, Float lBranchCoverage,
+    Float lStatementCoverage, Float lFunctionCoverage, Float lFunctionCallCoverage, Float lComplexity) {
     this.job = job;
          
-    if (lStatementCoverage < 0.0f)
+    if (lStatementCoverage == null)
     {
 	    this.StatementCoverage = 0.0f;
 	    this.hasStatementCoverage = false;
@@ -124,7 +124,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.hasStatementCoverage = true;
     }
 
-    if (lBranchCoverage < 0.0f)
+    if (lBranchCoverage == null)
     {
 	    this.BranchCoverage = 0.0f;
 	    this.hasBranchCoverage = false;
@@ -135,7 +135,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.hasBranchCoverage = true;
     }
     
-    if (lBasisPathCoverage < 0.0f)
+    if (lBasisPathCoverage == null)
     {
 	    this.BasisPathCoverage = 0.0f;
 	    this.hasBasisPathCoverage = false;
@@ -146,7 +146,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.hasBasisPathCoverage = true;
     }
 
-    if (lMCDCCoverage < 0.0f)
+    if (lMCDCCoverage == null)
     {
 	    this.MCDCCoverage = 0.0f;
 	    this.hasMCDCCoverage = false;
@@ -157,7 +157,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.hasMCDCCoverage = true;
     }
 
-    if (lFunctionCoverage < 0.0f)
+    if (lFunctionCoverage == null)
     {
 	    this.FunctionCoverage = 0.0f;
 	    this.hasFunctionCoverage = false;
@@ -167,7 +167,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.FunctionCoverage = lFunctionCoverage;
 	    this.hasFunctionCoverage = true;
     }
-    if (lFunctionCallCoverage < 0.0f)
+    if (lFunctionCallCoverage == null)
     {
 	    this.FunctionCallCoverage = 0.0f;
 	    this.hasFunctionCallCoverage = false;
@@ -178,7 +178,7 @@ public class VectorCASTCoverageResultSummary {
 	    this.hasFunctionCallCoverage = true;
     }
     
-    if (lComplexity < 0.0f)
+    if (lComplexity == null)
     {
 	    this.Complexity = 0.0f;
 	    this.hasComplexity = false;
