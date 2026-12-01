@@ -268,13 +268,13 @@ public final class VectorCASTLoadData {
   private static VectorCASTCoverageResultSummary getResult(Run run) {
     VectorCASTBuildAction vectorCASTAction = run.getAction(VectorCASTBuildAction.class);
 
-    Float BasisPathCoverage = -1.0f;
-    Float StatementCoverage = -1.0f;
-    Float MCDCCoverage = -1.0f;
-    Float BranchCoverage = -1.0f;
-    Float FunctionCoverage = -1.0f;
-    Float FunctionCallCoverage = -1.0f;
-    Float Complexity = -1.0f;
+    Float BasisPathCoverage = null;
+    Float StatementCoverage = null;
+    Float MCDCCoverage = null;
+    Float BranchCoverage = null;
+    Float FunctionCoverage = null;
+    Float FunctionCallCoverage = null;
+    Float Complexity = null;
 
     if (vectorCASTAction != null) {
       if (null != vectorCASTAction.getBasisPathCoverage()) {
@@ -314,13 +314,13 @@ public final class VectorCASTLoadData {
 
     for (Job job : jobs) {
 
-      Float BasisPathCoverage    = -1.0f;
-      Float StatementCoverage    = -1.0f;
-      Float MCDCCoverage         = -1.0f;
-      Float BranchCoverage       = -1.0f;
-      Float FunctionCoverage     = -1.0f;
-      Float FunctionCallCoverage = -1.0f;
-      Float Complexity           = -1.0f;
+      Float BasisPathCoverage    = null;
+      Float StatementCoverage    = null;
+      Float MCDCCoverage         = null;
+      Float BranchCoverage       = null;
+      Float FunctionCoverage     = null;
+      Float FunctionCallCoverage = null;
+      Float Complexity           = null;
 
       Run run = job.getLastSuccessfulBuild();
 
