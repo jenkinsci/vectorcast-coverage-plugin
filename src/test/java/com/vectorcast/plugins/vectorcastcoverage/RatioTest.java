@@ -1,11 +1,14 @@
 package com.vectorcast.plugins.vectorcastcoverage;
 
-import junit.framework.TestCase;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * JUnit test for {@link Ratio}
  */
-public class RatioTest extends AbstractVectorCASTTestBase {
+class RatioTest extends AbstractVectorCASTTestBase {
 
     /**
      * Tests that {@link Ratio#parseValue(String)} parses correctly float
@@ -13,7 +16,8 @@ public class RatioTest extends AbstractVectorCASTTestBase {
      *
      * @throws Exception
      */
-    public void testParseValue() throws Exception {
+    @Test
+    void testParseValue() throws Exception {
         assertRatio(Ratio.parseValue("X% (1/2)"), 1.0f, 2.0f);
         assertRatio(Ratio.parseValue("X% (1,3/2)"), 1.3f, 2.0f);
         assertRatio(Ratio.parseValue("X% (1.3/2)"), 1.3f, 2.0f);
@@ -21,12 +25,7 @@ public class RatioTest extends AbstractVectorCASTTestBase {
         assertRatio(Ratio.parseValue("X% (.3/2)"), 0.3f, 2.0f);
         assertRatio(Ratio.parseValue("X% (1./2)"), 1.0f, 2.0f);
         assertRatio(Ratio.parseValue("X% (1,/2)"), 1.0f, 2.0f);
-        try {
-            Ratio.parseValue("X% (1.a/2)");
-            TestCase.fail("Ratio.parseValue() should have raised NumberFormatException.");
-        } catch (NumberFormatException e) {
-            // OK, we are expecting this.
-        }
+        assertThrows(NumberFormatException.class, () -> Ratio.parseValue("X% (1.a/2)"), "Ratio.parseValue() should have raised NumberFormatException.");
         Ratio r = Ratio.parseValue("X% (1,3/2)");
         assertRatio(r, 1.3f, 2.0f);
         r.addValue("X% (1,3/2)");
