@@ -1,15 +1,15 @@
 package com.vectorcast.plugins.vectorcastcoverage;
 
-import junit.framework.TestCase;
-import org.junit.Assert;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author Kohsuke Kawaguchi
  */
-abstract class AbstractVectorCASTTestBase  {
+abstract class AbstractVectorCASTTestBase {
+
     protected final void assertRatio(Ratio r, float numerator, float denominator) {
         final float delta = 0.000001f;
-        Assert.assertEquals("Numerator doesn't match.", numerator, r.getNumerator(), delta);
-        Assert.assertEquals("Denominator doesn't match.", denominator, r.getDenominator(), delta);
+        assertEquals(numerator, r.getNumerator(), delta, "Numerator doesn't match.");
+        assertEquals(denominator, r.getDenominator(), delta, "Denominator doesn't match.");
     }
 }

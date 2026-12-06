@@ -1,39 +1,47 @@
 package com.vectorcast.plugins.vectorcastcoverage;
 
-import static org.junit.Assert.*;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author Kohsuke Kawaguchi
  */
-public class CoverageReportTest extends AbstractVectorCASTTestBase {
+class CoverageReportTest extends AbstractVectorCASTTestBase {
 
-    public void testLoad() throws Exception {
-        CoverageReport r = new CoverageReport(null, 
-                                              getClass().getResourceAsStream("coverage.xml"));
+    @Test
+    void testLoad() throws Exception {
+        CoverageReport r = new CoverageReport(null,
+                getClass().getResourceAsStream("coverage.xml"));
         EnvironmentReport env = r.getChildren().get("VectorCAST_MinGW_C_TestSuite_ORDER");
         assertRatio(env.getStatementCoverage(), 23, 55);
     }
 
-    public void testLoadMultipleReports() throws Exception {
-      CoverageReport r = new CoverageReport(null,  
-          getClass().getResourceAsStream("coverage.xml"), 
-          getClass().getResourceAsStream("coverageh.xml"));
+    @Test
+    void testLoadMultipleReports() throws Exception {
+        CoverageReport r = new CoverageReport(null,
+                getClass().getResourceAsStream("coverage.xml"),
+                getClass().getResourceAsStream("coverageh.xml"));
 
 
-      EnvironmentReport env = r.getChildren().get("VectorCAST_MinGW_C_TestSuite_ORDER");
-      assertRatio(env.getStatementCoverage(), 23, 55);
+        EnvironmentReport env = r.getChildren().get("VectorCAST_MinGW_C_TestSuite_ORDER");
+        assertRatio(env.getStatementCoverage(), 23, 55);
 
-      env = r.getChildren().get("AnotherEnv");
-      assertRatio(env.getStatementCoverage(), 20, 40);
+        env = r.getChildren().get("AnotherEnv");
+        assertRatio(env.getStatementCoverage(), 20, 40);
 
     }
 
-    public void testTreeReport() throws Exception {
+    @Test
+    void testTreeReport() throws Exception {
         CoverageReport r = new CoverageReport(null,
-                                              getClass().getResourceAsStream("coverage.xml"));
+                getClass().getResourceAsStream("coverage.xml"));
 
         EnvironmentReport env = r.getChildren().get("VectorCAST_MinGW_C_TestSuite_ORDER");
-        assertRatio(env.getStatementCoverage(),23,55);
+        assertRatio(env.getStatementCoverage(), 23, 55);
 
         UnitReport unit = env.getChildren().get("manager");
         assertRatio(unit.getStatementCoverage(), 18, 44);
@@ -42,8 +50,9 @@ public class CoverageReportTest extends AbstractVectorCASTTestBase {
         assertRatio(sub.getStatementCoverage(), 4, 8);
     }
 
-    public void testEmptyEnvironment() throws Exception {
-        CoverageReport r = new CoverageReport(null,getClass().getResourceAsStream("coverage.xml"));
+    @Test
+    void testEmptyEnvironment() throws Exception {
+        CoverageReport r = new CoverageReport(null, getClass().getResourceAsStream("coverage.xml"));
 
         EnvironmentReport env = r.getChildren().get("EmptyEnvironment");
         assertNotNull(env);

@@ -1,31 +1,27 @@
 package com.vectorcast.plugins.vectorcastcoverage.portlet;
 
+import com.vectorcast.plugins.vectorcastcoverage.VectorCASTPublisher;
+import com.vectorcast.plugins.vectorcastcoverage.portlet.bean.VectorCASTCoverageResultSummary;
 import hudson.FilePath;
 import hudson.Launcher;
 import hudson.model.AbstractBuild;
 import hudson.model.BuildListener;
 import hudson.model.FreeStyleProject;
 import hudson.model.Job;
-import com.vectorcast.plugins.vectorcastcoverage.VectorCASTPublisher;
-import com.vectorcast.plugins.vectorcastcoverage.portlet.bean.VectorCASTCoverageResultSummary;
 import hudson.tasks.Builder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.jvnet.hudson.test.JenkinsRule;
+import org.jvnet.hudson.test.junit.jupiter.WithJenkins;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.time.LocalDate;
 
-import org.junit.Test;
-import org.jvnet.hudson.test.JenkinsRule;
-import hudson.util.DescribableList;
-import hudson.tasks.BuildWrapper;
-import hudson.model.Descriptor;
-import java.io.Serializable;
-import static org.junit.Assert.*;
-
-import org.junit.Rule;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 /**
@@ -34,10 +30,15 @@ import org.junit.Rule;
  * @author Robert Sandell &lt;robert.sandell@sonyericsson.com&gt;
  * @author Mauro Durante Junior (Mauro.Durantejunior@sonyericsson.com)
  */
-public class VectorCASTLoadDataHudsonTest  {
+@WithJenkins
+class VectorCASTLoadDataHudsonTest {
 
-    @Rule
-    public JenkinsRule j = new JenkinsRule();
+    private JenkinsRule j;
+
+    @BeforeEach
+    void beforeEach(JenkinsRule rule) {
+        j = rule;
+    }
 
     /**
      * This method tests loadChartDataWithinRange() when it has positive number of days.
@@ -46,8 +47,7 @@ public class VectorCASTLoadDataHudsonTest  {
      * @throws Exception if so.
      */
     @Test
-    public void testLoadChartDataWithinRangePositiveNumberOfDays() throws Exception {
-
+    void testLoadChartDataWithinRangePositiveNumberOfDays() throws Exception {
         final float expectedStatementCoverage = 41.6f;
         final float expectedMCDCCoverage = 7.1f;
         final int numberOfDays = 1;
@@ -58,7 +58,7 @@ public class VectorCASTLoadDataHudsonTest  {
 
         //Make it do something, in this case it writes a coverage report to the workspace.
         job1.getBuildersList().add(
-          new CopyResourceToWorkspaceBuilder(getClass().getResourceAsStream("/com/vectorcast/plugins/vectorcastcoverage/portlet.xml"),
+                new CopyResourceToWorkspaceBuilder(getClass().getResourceAsStream("/com/vectorcast/plugins/vectorcastcoverage/portlet.xml"),
                         "reports/coverage/portlet.xml"));
         //Add a VectorCAST publisher
         VectorCASTPublisher vcPublisher = new VectorCASTPublisher();
@@ -68,7 +68,7 @@ public class VectorCASTLoadDataHudsonTest  {
         job1.scheduleBuild2(0).get();
 
         //Do the test
-        List<Job> jobs = new LinkedList<Job>();
+        List<Job> jobs = new LinkedList<>();
         jobs.add(job1);
         //Verify the result
         Map<LocalDate, VectorCASTCoverageResultSummary> summaryMap = VectorCASTLoadData.loadChartDataWithinRange(jobs, numberOfDays);
@@ -78,7 +78,7 @@ public class VectorCASTLoadDataHudsonTest  {
         assertEquals(summaryMapSize, summaryMap.size());
 
         VectorCASTCoverageResultSummary summary = summaryMap.entrySet().iterator().next().getValue();
-        
+
         // Test evaluated values against expected ones
         assertEquals(expectedStatementCoverage, summary.getStatementCoverage(), 0.1f);
         assertEquals(expectedMCDCCoverage, summary.getMCDCCoverage(), 0.1f);
@@ -91,8 +91,7 @@ public class VectorCASTLoadDataHudsonTest  {
      * @throws Exception if so.
      */
     @Test
-    public void testLoadChartDataWithinRangeMultJobsSingleBuild() throws Exception {
-
+    void testLoadChartDataWithinRangeMultJobsSingleBuild() throws Exception {
         final float expectedStatementCoverage = 41.6f;
         final float expectedMCDCCoverage = 7.1f;
         final int numberOfDays = 1;
@@ -104,8 +103,8 @@ public class VectorCASTLoadDataHudsonTest  {
         //Make it do something, in this case it writes a coverage report to the workspace.
         job1.getBuildersList().add(
                 new CopyResourceToWorkspaceBuilder(getClass().getResourceAsStream("/com/vectorcast/plugins/vectorcastcoverage/portlet.xml"),
-                        "reports/coverage/portlet.xml"));        
-        
+                        "reports/coverage/portlet.xml"));
+
         //Add a VectorCAST publisher
         VectorCASTPublisher vcPublisher = new VectorCASTPublisher();
         vcPublisher.setIncludes("reports/coverage/portlet.xml");
@@ -114,7 +113,7 @@ public class VectorCASTLoadDataHudsonTest  {
         job1.scheduleBuild2(0).get();
 
         //Do the test
-        List<Job> jobs = new LinkedList<Job>();
+        List<Job> jobs = new LinkedList<>();
 
         FreeStyleProject job2 = j.createFreeStyleProject("job2");
         jobs.add(job1);
@@ -136,11 +135,10 @@ public class VectorCASTLoadDataHudsonTest  {
     /**
      * This method tests the getResultSummary() behaviour.
      * Tests {@link com.vectorcast.plugins.vectorcastcoverage.portlet.VectorCASTLoadData#getResultSummary(java.util.Collection)}.
-     * @throws Exception if any
+     *
      */
     @Test
-    public void testGetResultSummary() throws Exception {
-
+    void testGetResultSummary() {
         float basisPathCoverage = 12.0f;
         float MCDCCoverage = 78.0f;
         float branchCoverage = 82.0f;
@@ -158,26 +156,26 @@ public class VectorCASTLoadDataHudsonTest  {
         float complexity2 = 12.5f;
 
         // create a result summary with data from the first VC action
-        VectorCASTCoverageResultSummary coverageResultSummary = 
+        VectorCASTCoverageResultSummary coverageResultSummary =
                 new VectorCASTCoverageResultSummary(null,
-                                                    basisPathCoverage,
-                                                    MCDCCoverage,
-                                                    branchCoverage,
-                                                    statementCoverage,
-                                                    functionCoverage,
-                                                    functionCallCoverage,
-                                                    complexity);
+                        basisPathCoverage,
+                        MCDCCoverage,
+                        branchCoverage,
+                        statementCoverage,
+                        functionCoverage,
+                        functionCallCoverage,
+                        complexity);
 
         // create a result summary with data from the second VC action
         VectorCASTCoverageResultSummary coverageResultSummary2 =
                 new VectorCASTCoverageResultSummary(null,
-                                                    basisPathCoverage2,
-                                                    MCDCCoverage2,
-                                                    branchCoverage2,
-                                                    statementCoverage2,
-                                                    functionCoverage2,
-                                                    functionCallCoverage2,
-                                                    complexity2);
+                        basisPathCoverage2,
+                        MCDCCoverage2,
+                        branchCoverage2,
+                        statementCoverage2,
+                        functionCoverage2,
+                        functionCallCoverage2,
+                        complexity2);
 
         // add both coverage result summaries to the VC result summary
         VectorCASTCoverageResultSummary summary = new VectorCASTCoverageResultSummary();
@@ -188,9 +186,9 @@ public class VectorCASTLoadDataHudsonTest  {
         assertEquals(basisPathCoverage + basisPathCoverage2, summary.getBasisPathCoverage(), 0.1f);
         assertEquals(MCDCCoverage + MCDCCoverage2, summary.getMCDCCoverage(), 0.1f);
         assertEquals(branchCoverage + branchCoverage2, summary.getBranchCoverage(), 0.1f);
-        assertEquals(statementCoverage + statementCoverage2, summary.getStatementCoverage() ,0.1f);
+        assertEquals(statementCoverage + statementCoverage2, summary.getStatementCoverage(), 0.1f);
         assertEquals(functionCoverage + functionCoverage2, summary.getFunctionCoverage(), 0.1f);
-        assertEquals(functionCallCoverage + functionCallCoverage2, summary.getFunctionCallCoverage(),0.1f);
+        assertEquals(functionCallCoverage + functionCallCoverage2, summary.getFunctionCallCoverage(), 0.1f);
         assertEquals(complexity + complexity2, summary.getComplexity(), 0.1f);
     }
 
@@ -200,9 +198,9 @@ public class VectorCASTLoadDataHudsonTest  {
      */
     static class CopyResourceToWorkspaceBuilder extends Builder {
 
-        private transient final InputStream content;
+        private final transient InputStream content;
         private final String fileName;
-        
+
         /**
          * Default constructor.
          *

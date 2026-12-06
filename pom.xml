@@ -42,6 +42,7 @@
         <changelist>-SNAPSHOT</changelist>
         <jenkins.version>2.555.2</jenkins.version>
         <gitHubRepo>jenkinsci/${project.artifactId}-plugin</gitHubRepo>
+        <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
     </properties>
     <scm>
         <connection>scm:git:https://github.com/${gitHubRepo}.git</connection>
